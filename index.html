@@ -1,0 +1,185 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Football IQ | Beyond the Pass</title><style>
+*{box-sizing:border-box} :root{color-scheme:light;--ink:#172331;--muted:#526174;--border:#dce4ec;--accent:#b91c1c;--bg:#f2f5f8}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.4 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}main{max-width:1060px;margin:auto;padding:16px}header{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:12px}header small{font-size:10px;font-weight:800;letter-spacing:.12em;color:var(--muted)}h1{font-size:clamp(22px,4vw,30px);letter-spacing:-.04em;line-height:1.1;margin:3px 0}strong.accent{color:var(--accent)}.badge{font-size:12px;font-weight:750;white-space:nowrap;border:1px solid var(--border);background:white;border-radius:30px;padding:7px 10px}.badge i{display:inline-block;width:8px;height:8px;background:#65a30d;border-radius:50%;margin-right:4px}.layout{display:grid;grid-template-columns: minmax(0,1fr);gap:12px}.panel{min-width:0;background:white;border:1px solid var(--border);border-radius:16px;padding:14px}.viewer{max-width:720px;width:100%;margin:auto}.heading{display:flex;justify-content:space-between;align-items:center;gap:10px}#meta{color:var(--muted);font-size:11px;font-weight:750;letter-spacing:.07em}h2{font-size:clamp(19px,4vw,25px);line-height:1.15;margin:4px 0 10px;letter-spacing:-.025em}.controls{display:grid;grid-template-columns:44px minmax(70px,1.6fr) minmax(58px,1fr) 44px minmax(52px,.8fr);gap:6px}button{font:inherit;font-weight:650;cursor:pointer;min-width:0;min-height:44px;padding:8px;color:var(--ink);background:#fff;border:1px solid var(--border);border-radius:10px;touch-action:manipulation}button.primary,.filters button.active{background:var(--accent);color:white;border-color:var(--accent)}button:focus-visible{outline:3px solid #60a5fa;outline-offset:2px}.controls button{white-space:nowrap;font-size:14px}.controls #speed{font-variant-numeric:tabular-nums}.timeline{display:flex;align-items:center;gap:10px;margin:4px 0 7px}.timeline input{width:100%;min-width:0;height:28px;margin:0;accent-color:var(--accent)}.phase{font-size:13px;color:#991b1b;font-weight:750;min-height:19px;margin:5px 0 2px}.pitch{display:block;width:100%;height:auto;aspect-ratio:78/119;max-height:65vh;max-height:65svh;background:#e7f0e9;border-radius:12px;touch-action:pan-y}.legend{display:flex;flex-wrap:wrap;gap:5px 12px;font-size:11px;color:var(--muted);margin:8px 0 0}.legend span{display:inline-flex;align-items:center;gap:4px}.dot{display:inline-block;width:9px;height:9px;border-radius:50%;border:1px solid #475569}.groundkey{color:#334155}.airkey{color:#805000}.cue{font-size:13px;border-left:3px solid var(--accent);background:#f7f9fb;border-radius:0 8px 8px 0;padding:8px 10px;margin:10px 0 0}.cue strong{font-size:10px;text-transform:uppercase;letter-spacing:.07em;display:block;margin-bottom:2px;color:var(--muted)}.library-panel{max-width:720px;width:100%;margin:auto}.library-head{display:flex;align-items:baseline;justify-content:space-between;gap:8px}.library-head h2{margin:0;font-size:20px}.library-label{color:var(--muted);font-size:11px;font-weight:700}.filters{display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px;margin:10px 0}.filters button{min-height:44px;background:#f5f7fa;font-size:13px}.list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}.list button{text-align:left;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;gap:3px;min-height:54px;padding:8px 10px;line-height:1.18;font-size:13px;background:#f8fafc;overflow-wrap:anywhere}.list button small{font-size:11px;font-weight:500;color:var(--muted)}.list button.active{color:#881337;background:#fff1f2;border-color:#be123c;box-shadow:inset 0 0 0 1px #be123c}.list button.active small{color:#881337}details{font-size:12px;color:var(--muted);margin-top:12px;border-top:1px solid var(--border);padding-top:10px}summary{font-weight:700;cursor:pointer}a{color:#0759b5}.footnote{font-size:11px;color:var(--muted);max-width:720px;margin:10px auto} .desktop-only{display:none}
+@media(min-width:850px){.layout{grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);align-items:start}.viewer,.library-panel{margin:0;max-width:none}.pitch{max-height:70vh}.footnote{max-width:none} .list{gap:8px}}
+@media(max-width:480px){main{padding:8px}header{margin-bottom:8px;padding:0 2px}.panel{padding:8px;border-radius:12px}.layout{gap:8px}.heading h2{margin-bottom:8px}.controls{gap:5px;grid-template-columns:44px minmax(65px,1.4fr) minmax(55px,1fr) 44px minmax(50px,.8fr)}.controls button{padding:5px;font-size:13px}.pitch{max-height: min(60svh, 530px);border-radius:8px}.legend{font-size:10px;gap:4px 8px}.library-panel{padding:10px}.list button{min-height:52px;padding:7px 8px}.cue{margin-top:8px}.phase{font-size:12px}.timeline{margin-bottom:5px}}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
+</style><main><header><div><small>FOOTBALL IQ · V16</small><h1>Beyond the <strong class="accent">Pass</strong></h1></div><div class="badge"><i></i> Thomas / 10</div></header><div class="layout"><section class="panel viewer" id="viewer"><div class="heading"><div><small id="meta"></small><h2 id="title"></h2></div></div><div class="controls"><button id="prev" aria-label="Previous run">←</button><button id="play" class="primary">▶ Play</button><button id="reset">Replay</button><button id="next" aria-label="Next run">→</button><button id="speed" aria-label="Playback speed">1.5×</button></div><div class="phase" id="phase" aria-live="polite"></div><div class="timeline"><input id="seek" type="range" min="0" max="1000" value="0" aria-label="Animation progress"></div><svg class="pitch" id="pitch" viewBox="-5 -7 78 119" role="img" aria-label="Animated eleven-a-side football pitch, attacking upwards"></svg><div class="legend"><span><i class="dot" style="background:#e84b50"></i>Home</span><span><i class="dot" style="background:#64a9f5"></i>Opposition</span><span><i class="dot" style="background:#c5fc78"></i>Thomas / run</span><span class="groundkey">━━ Ground</span><span class="airkey">– – Aerial</span></div></section><section class="panel library-panel"><div class="library-head"><h2>Choose a run</h2><small class="library-label">24 SCENARIOS</small></div><div class="filters" id="filters"><button data-role="All">All</button><button class="active" data-role="Midfield">Midfield</button><button data-role="Winger">Winger</button></div><div class="list" id="list"></div><div class="cue"><strong>Coach's tip</strong><span id="cue"></span></div><details><summary>Real football inspiration & pitch scale</summary><p id="source"></p><p>105 × 68 m pitch. Player positions and pitch geometry are to scale; player markers are deliberately enlarged for readability. 11 players per team. Illustrative tactical sequences, not real match tracking data or autonomous opposition AI.</p></details></section></div><p class="footnote">Football IQ V16 · Personal training tool</p></main><script>
+const sources={city:['Manchester City · third-man combinations','https://learning.coachesvoice.com/cv/third-man-runs-football-tactics-explained-gasperini-guardiola/'],ars:['Arsenal · inside-channel runs against Aston Villa, April 2024','https://learning.coachesvoice.com/cv/arsenal-aston-villa-tactics-april-2024/'],liv:['Liverpool · wide rotations','https://learning.coachesvoice.com/cv/rotations-football-tactics-explained-klopp-liverpool-bielsa-leeds/'],cross:['Premier League · inside-channel runs and crossing','https://learning.coachesvoice.com/cv/in-focus-attacking-in-the-final-third-crossing-and-finishing/'],bright:['Brighton · wide rotations and far-post attacks under De Zerbi','https://learning.coachesvoice.com/cv/roberto-de-zerbi-brighton-shakhtar-sassuolo-tactics/'],over:['Newcastle overlaps and Tottenham underlaps · 2024/25','https://theanalyst.com/articles/opta-vision-stats-tracking-data-premier-league']};
+// start, supporting receiver, curved run waypoints, optional third player, pass type, finish
+const runs=[
+['Give and go','Midfield','4-4-2','city',[31,50],[44,44],[[25,44],[26,32],[32,25]],null,'ground','Pass, curve around the midfielder and accelerate into the gap.'],
+['Third-man run','Midfield','4-2-3-1','city',[33,53],[19,43],[[39,47],[40,35],[34,25]],[48,29],'ground','Move as soon as you pass. The next teammate, not the first, finds your run.'],
+['Blindside run','Winger','4-4-2','ars',[59,42],[47,48],[[62,35],[60,24],[51,16]],null,'ground','Pass inside, stay outside the defender’s view and burst behind him when your teammate looks up.'],
+['Inside channel','Midfield','4-4-2','ars',[22,52],[33,40],[[18,43],[20,32],[24,19]],null,'ground','Run between the full-back and centre-back, not straight at either of them.'],
+['Overlap','Winger','4-3-3','over',[55,49],[53,36],[[63,44],[65,30],[61,17]],null,'ground','After passing inside, go around the outside of your teammate to receive near the byline.'],
+['Underlap','Winger','5-4-1','over',[60,44],[62,31],[[51,40],[48,30],[48,15]],null,'ground','Pass wide, then attack the inside gap while the defender watches the ball.'],
+['Rotate inside','Winger','4-2-3-1','liv',[9,48],[7,34],[[16,43],[23,37],[26,28]],null,'ground','Give your teammate the outside lane and move into a new passing angle inside.'],
+['Far-post arrival','Winger','5-4-1','bright',[10,39],[23,48],[[14,30],[13,21],[25,10]],[59,15],'air','After releasing the ball, arrive at the far post as play develops on the other flank.'],
+['Late box arrival','Midfield','4-1-4-1','cross',[36,47],[55,30],[[39,43],[40,32],[37,16]],null,'ground','Delay your burst until the wide player can deliver a cutback. Arrive facing goal.'],
+['Check away and return','Midfield','4-3-3','city',[30,47],[43,43],[[23,39],[20,32],[33,29]],null,'ground','Move away first to lose your marker, then turn into a fresh passing lane.']];
+runs.push(...[["Pass and spin", "Midfield", "4-2-3-1", "city", [34, 48], [23, 37], [[38, 45], [43, 34], [40, 21]], null, "ground", "Turn away from the marker after passing, then accelerate beyond the midfield line."], ["Find the pocket", "Midfield", "4-1-4-1", "city", [24, 55], [43, 46], [[28, 49], [22, 39], [25, 30]], null, "ground", "Move between the lines where the ball carrier can see you."], ["Bounce and break", "Midfield", "4-4-2", "city", [35, 58], [27, 47], [[42, 53], [45, 39], [42, 22]], null, "ground", "Use a short bounce pass to escape pressure and break forward."], ["Switch and follow", "Midfield", "4-3-3", "liv", [20, 52], [44, 48], [[29, 49], [38, 38], [48, 25]], [58, 33], "ground", "Follow the switch through the middle rather than chasing the ball out wide."], ["Late blindside burst", "Midfield", "5-4-1", "cross", [39, 49], [56, 31], [[35, 43], [33, 31], [39, 14]], null, "ground", "Stay behind the midfield line until the wide teammate is ready, then burst into the box."], ["Escape the cover shadow", "Midfield", "4-2-3-1", "city", [31, 62], [46, 53], [[25, 55], [22, 44], [30, 34]], null, "ground", "Move sideways out of the defender’s shadow before progressing forward."], ["Pass wide, attack the cutback", "Midfield", "5-4-1", "cross", [35, 40], [60, 24], [[31, 36], [29, 25], [32, 12]], null, "ground", "Arrive near the penalty spot instead of running straight to the goal line."], ["Wide one-two", "Winger", "4-4-2", "ars", [58, 52], [44, 43], [[62, 47], [64, 35], [57, 22]], null, "ground", "Play inside and accelerate outside the full-back for the return pass."], ["Double movement", "Winger", "4-2-3-1", "ars", [10, 43], [23, 39], [[15, 50], [8, 42], [12, 22]], null, "ground", "Check towards the ball first, then change direction to run behind."], ["Diagonal behind the centre-back", "Winger", "4-3-3", "ars", [60, 47], [43, 39], [[56, 39], [48, 30], [41, 16]], null, "ground", "Curve inside behind the defender as your teammate prepares the pass."], ["Run onto the switch", "Winger", "4-1-4-1", "liv", [9, 50], [29, 47], [[7, 40], [9, 29], [15, 19]], [53, 41], "air", "Keep your width and time the run to meet the diagonal switch."], ["Near-post dart", "Winger", "5-4-1", "cross", [57, 38], [62, 24], [[54, 32], [48, 22], [39, 7]], null, "ground", "After passing wide, dart across the near-side defender to meet the delivery."], ["Inside then outside", "Winger", "4-4-2", "liv", [12, 49], [23, 42], [[20, 41], [16, 32], [7, 20]], null, "ground", "Threaten the inside lane before changing direction and running outside."], ["Third-man wide run", "Winger", "4-2-3-1", "city", [59, 53], [43, 47], [[62, 45], [58, 33], [52, 20]], [35, 31], "ground", "Run behind the full-back while two teammates combine inside."]]);
+const assists={
+'Overlap':['ground','Cut the ball back to the striker rather than shooting from a tight angle.'],
+'Underlap':['ground','Square the ball across goal for a teammate arriving in the middle.'],
+'Rotate inside':['ground','Look up and slide a through ball into the striker’s path.'],
+'Find the pocket':['ground','Receive between the lines and play the striker in behind.'],
+'Switch and follow':['ground','Receive the return ball and release the striker into space.'],
+'Escape the cover shadow':['ground','Open your body and find the forward with a through pass.'],
+'Wide one-two':['ground','After the return pass, cut the ball back for the striker.'],
+'Run onto the switch':['air','Lift a cross towards the striker arriving in the box.'],
+'Inside then outside':['air','Use the space outside to deliver a cross into the box.'],
+'Third-man wide run':['ground','Square the ball to the striker once you get behind the full-back.'],
+'Check away and return':['ground','After finding space, turn and play a forward pass into the striker’s run.']};
+const $=id=>document.getElementById(id), svg=$('pitch');let idx=0,role='Midfield',t=0,playing=false,speed=1.5,last=0,raf=0;const clamp=(x,a,b)=>Math.max(a,Math.min(b,x)),lerp=(a,b,u)=>a.map((v,i)=>v+(b[i]-v)*u);function curve(points,u){u=clamp(u,0,1);let n=points.length-1,k=Math.min(n-1,Math.floor(u*n)),f=u*n-k;let p=points[k],q=points[k+1],a=points[Math.max(0,k-1)],b=points[Math.min(n,k+2)];return p.map((v,i)=>.5*((2*v)+(-a[i]+q[i])*f+(2*a[i]-5*v+4*q[i]-b[i])*f*f+(-a[i]+3*v-3*q[i]+b[i])*f*f*f))}function line(a,b,color,dash){return `<path d="M${a.join(' ')} L${b.join(' ')}" stroke="${color}" stroke-width="${color==='#ffd17c'? .65:.48}" stroke-dasharray="${color==='#ffd17c'?'1.5 .9':'none'}" fill="none"/>`}
+function formation(f){let rows={'4-4-2':[[4,25],[4,43],[2,59]],'4-2-3-1':[[4,24],[2,36],[3,48],[1,62]],'4-3-3':[[4,25],[3,43],[3,60]],'5-4-1':[[5,18],[4,34],[1,51]],'4-1-4-1':[[4,23],[1,34],[4,47],[1,61]]}[f];return [[34,4],...rows.flatMap(([n,y])=>Array.from({length:n},(_,i)=>[n===1?34:9+i*50/(n-1),y]))]}
+function pitch(){let h='';for(let i=0;i<10;i++)h+=`<rect x="0" y="${i*10.5}" width="68" height="10.5" fill="${i%2?'#23583e':'#286145'}"/>`;return h+`<g stroke="#d0e4d5" stroke-width=".16" fill="none"><rect width="68" height="105"/><path d="M0 52.5H68 M13.84 0V16.5H54.16V0 M13.84 105V88.5H54.16V105 M24.84 0V5.5H43.16V0 M24.84 105V99.5H43.16V105 M30.34 0V-2H37.66V0 M30.34 105V107H37.66V105 M26.7 16.5A9.15 9.15 0 0 0 41.3 16.5 M26.7 88.5A9.15 9.15 0 0 1 41.3 88.5"/><circle cx="34" cy="52.5" r="9.15"/><circle cx="34" cy="52.5" r=".15" fill="white"/><circle cx="34" cy="11" r=".15" fill="white"/><circle cx="34" cy="94" r=".15" fill="white"/></g><text x="34" y="-3.5" text-anchor="middle" font-size="1.8" fill="#d6e8d9">ATTACK ↑</text>`}
+function marker(p,color,num,th=false){return `<g transform="translate(${p.join(' ')})">${th?'<circle r="2.5" fill="#c5fc78" opacity=".24"/><circle r="2.05" fill="none" stroke="#c5fc78" stroke-width=".42"/>':''}<circle r="${th?1.65:1.45}" fill="${color}" stroke="${th?'#c5fc78':'#edf4ef'}" stroke-width=".22"/><text y=".54" font-size="1.6" font-weight="800" text-anchor="middle" fill="white" stroke="#14252b" stroke-width=".13" paint-order="stroke">${num}</text>${th?'<text y="-3.1" font-size="2.5" font-weight="900" text-anchor="middle" fill="#c5fc78" stroke="#173828" stroke-width=".45" paint-order="stroke">THOMAS</text>':''}</g>`}
+const dist=(a,b)=>Math.hypot(a[0]-b[0],a[1]-b[1]);
+const smooth=x=>{x=clamp(x,0,1);return x*x*(3-2*x)};
+const N=300, duration=11.5, clearance=3.9, cache=new Map();
+function buildMotion(r){
+ let [name,pos,f,src,start,receiver,way,third,type]=r,points=[start,...way];
+ let home=[[34,100],[8,77],[25,79],[43,79],[60,77],[34,65],[14,54],[52,55],[34,20]];
+ if(third)home[7]=third;
+ let base=[...formation(f),...home,receiver];
+ let initialReceiver=[clamp(receiver[0]+(receiver[0]<34?-3:3),3,65),receiver[1]+3];
+ base[20]=initialReceiver; if(third)base[18]=[clamp(third[0]+(third[0]<34?-4:4),3,65),third[1]+4];
+ let frames=[], route=[];
+ // Carry into a fresh passing angle, then continue supporting after release.
+ const carry=(origin, u, amount, side)=>[clamp(origin[0]+side*amount*.45*smooth(u),3,65),clamp(origin[1]-amount*smooth(u),4,101)];
+ const supportSide=receiver[0]<34?-1:1;
+ const receiverAt=t=>t<.12?lerp(initialReceiver,receiver,smooth(t/.12)):carry(receiver,(t-.12)/(third?.16:.45),third?5:9,supportSide).map((v,i)=>v+(i===0?supportSide*2:-4)*smooth((t-(third?.28:.57))/.40));
+ const thirdAt=t=>t<.42?lerp(base[18],third,smooth((t-.12)/.30)):carry(third,(t-.42)/.15,4,third[0]<34?-1:1).map((v,i)=>v+(i===0?(third[0]<34?-1:1)*2:-3)*smooth((t-.57)/.35));
+ // Defenders slide towards possession, midfield presses, back line retreats;
+ // home backs squeeze up, midfield offers angles, striker stretches the line.
+ for(let k=0;k<=N;k++){
+  let t=k/N,u=smooth((t-.10)/.62), nominal=curve(points,u), ballSide=lerp(start,receiverAt(t),smooth(t/.12));
+  if(third)ballSide=lerp(ballSide,thirdAt(t),smooth((t-.28)/.14));
+  ballSide=lerp(ballSide,nominal,smooth((t-.57)/.15));
+  // Individual role decisions: staggered pressing, covering, tracking and support.
+  let previous=frames.length?frames[frames.length-1].others:base;
+  let carrier= t<.12?start:third&&t>.42?thirdAt(t):receiverAt(t);
+  
+  // Assign press and cover by starting position to avoid frame-to-frame switching.
+  let pressOrder=base.slice(1,11).map((q,j)=>({i:j+1,d:dist(q,receiver)+(q[1]<30?7:0)})).sort((a,b)=>a.d-b.d);
+  let tracker=base.slice(1,11).map((q,j)=>({i:j+1,d:dist(q,points[points.length-1])})).filter(v=>v.i!==pressOrder[0].i).sort((a,b)=>a.d-b.d)[0].i;
+  let others=base.map((q,i)=>{
+   let delay=.025+(i*7%11)*.013, e=smooth((t-delay)/(.28+(i%4)*.12));
+   let target=q.slice(), maxSpeed=5.5+(i%5)*.35;
+   if(i===0){target=[clamp(nominal[0]*.27+34*.73,29,39),3.2+2*smooth((t-.62)/.18)];maxSpeed=3;}
+   else if(i<11){
+    let depth=q[1], back=depth<30, near=dist(q,ballSide), side=(ballSide[0]-q[0]);
+    target=[q[0]+side*(back?.17:.28)*e,q[1]-Math.min(back?8:11,Math.max(0,start[1]-nominal[1])*.30)*e];
+    if(i===pressOrder[0].i){let d=dist(q,carrier)||1;target=lerp(target,[carrier[0]+(q[0]-carrier[0])*3.8/d,carrier[1]+(q[1]-carrier[1])*3.8/d],smooth((t-.07)/.24)*(1-.65*smooth((t-.58)/.20)));maxSpeed=7;}
+    else if(i===pressOrder[1].i){target=lerp(target,[carrier[0]*.65+34*.35,carrier[1]-7],smooth((t-.15)/.40)*.72);}
+    else if(i===tracker){let offset=q[0]<nominal[0]?-5:5;target=lerp(target,[nominal[0]+offset,nominal[1]-2],smooth((t-.18)/.40)*.72);maxSpeed=6.7;}
+    else {target[0]+=Math.sin((t-delay)*Math.PI)*(i%2?1:-1)*Math.min(3,near*.09);target[1]+=Math.sin(Math.PI*t)*(i%3-1)*2.2;}
+   }else{
+    let j=i-11;
+    if(j===0){target=[34+(ballSide[0]-34)*.12*e,100-6*e];maxSpeed=2.5;}
+    else if(j===9)return receiverAt(t);
+    else if(third&&j===7)return thirdAt(t);
+    else if(j<=4){let wide=j===1||j===4;target=[q[0]+(ballSide[0]-34)*(wide?.08:.20)*e+(wide?(q[0]<34?-2:2)*e:0),q[1]-(wide?17:9)*e];maxSpeed=wide?6:4.5;}
+    else if(j===8){let side=nominal[0]<34?1:-1;target=[34+side*10*smooth((t-.14)/.38),20-9*smooth((t-.36)/.40)];if(assists[name]){let a=smooth((t-.60)/.29);target=lerp(target,[34+side*3,9],a);}maxSpeed=6.8;}
+    else {let wide=j===6||j===7, side=q[0]<34?-1:1;target=[q[0]+(wide?side*6: (ballSide[0]-34)*.28)*e,q[1]-(wide?22:15)*smooth((t-delay)/.72)];maxSpeed=6.5;}
+   }
+   target=[clamp(target[0],2,66),clamp(target[1],3,102)];
+   if(!k)return q.slice();
+   let old=previous[i], d=dist(old,target), step=maxSpeed*10/N;
+   return lerp(old,target,Math.min(1,step/Math.max(.001,d)));
+  });
+  // Reserve a running lane for Thomas, with defenders tracking to its side.
+  // Resolve marker overlaps for the whole team while keeping pass receivers anchored.
+  let p=nominal.slice();
+  for(let iter=0;iter<24;iter++){
+   for(let i=0;i<others.length;i++){
+    let q=others[i],d=dist(p,q);if(d>=clearance)continue;
+    let dx=p[0]-q[0],dy=p[1]-q[1];if(d<.001){dx=1;dy=0;d=1;}
+    let push=clearance-d+.02;
+    let anchor=i===20||(third&&i===18)||i===0;
+    if(!anchor){q[0]=clamp(q[0]-dx/d*push*.72,2,66);q[1]=clamp(q[1]-dy/d*push*.72,3,102);}
+    p[0]=clamp(p[0]+dx/d*push*(anchor?1:.28),2,66);p[1]=clamp(p[1]+dy/d*push*(anchor?1:.28),3,102);
+   }
+   // Preserve open receiving windows: nearby defenders are drawn toward other play or cover.
+   let windows=[[others[20],5.7*smooth(t/.10)*(1-.4*smooth((t-.42)/.15))],[p,3.9+3.6*smooth((t-.40)/.28)]];
+   if(third)windows.push([others[18],5.8*smooth((t-.16)/.22)*(1-.4*smooth((t-.60)/.15))]);
+   if(assists[name])windows.push([others[19],5.8*smooth((t-.63)/.23)]);
+   for(let [a,radius] of windows)for(let i=1;i<11;i++){let b=others[i],d=dist(a,b);if(d<radius){let dx=b[0]-a[0],dy=b[1]-a[1];if(d<.001){dx=1;dy=0;d=1;}b[0]=clamp(a[0]+dx/d*(radius+.04),2,66);b[1]=clamp(a[1]+dy/d*(radius+.04),3,102);}}
+   for(let i=0;i<others.length;i++)for(let j=i+1;j<others.length;j++){
+    let a=others[i],b=others[j],dx=b[0]-a[0],dy=b[1]-a[1],d=Math.hypot(dx,dy);if(d>=3.05)continue;
+    if(d<.001){dx=1;dy=0;d=1;}
+    let push=(3.05-d+.02), fixed=i===0||i===20||(third&&i===18), fixedB=j===20||(third&&j===18);
+    if(!fixed){a[0]=clamp(a[0]-dx/d*push*(fixedB?1:.5),2,66);a[1]=clamp(a[1]-dy/d*push*(fixedB?1:.5),3,102);}
+    if(!fixedB){b[0]=clamp(b[0]+dx/d*push*(fixed?1:.5),2,66);b[1]=clamp(b[1]+dy/d*push*(fixed?1:.5),3,102);}
+   }
+  }
+  frames.push({p,others});if(t>=.10&&t<=.72)route.push(p);
+ }
+ // Reserve straight passing corridors over the whole flight, including moving defenders.
+ const at=(u,i)=>{let f=frames[Math.round(u*N)];return i===-1?f.p:f.others[i]};
+ const passes=[[0,.12,at(0,-1),at(.12,20)],...(third?[[.28,.42,at(.28,20),at(.42,18)]]:[]),[.57,.72,at(.57,third?18:20),at(.72,-1)],...(assists[name]?[[.77,.89,at(.77,-1),at(.89,19)]]:[])];
+ for(let k=0;k<=N;k++){
+  let time=k/N, fr=frames[k];
+  for(let iter=0;iter<18;iter++){
+   for(let [begin,end,a,b] of passes){
+    let weight=smooth((time-begin+.18)/.18)*(1-smooth((time-end)/.18));
+    if(weight<=0)continue;
+    let dx=b[0]-a[0],dy=b[1]-a[1],len=Math.hypot(dx,dy)||1;
+    for(let i=0;i<11;i++){
+     let q=fr.others[i],u=clamp(((q[0]-a[0])*dx+(q[1]-a[1])*dy)/(len*len),0,1),c=[a[0]+u*dx,a[1]+u*dy],d=dist(q,c),gap=3.4*weight;
+     if(d<gap){let vx=q[0]-c[0],vy=q[1]-c[1];if(d<.001){vx=-dy/len;vy=dx/len;d=1;}q[0]=clamp(c[0]+vx/d*(gap+.03),2,66);q[1]=clamp(c[1]+vy/d*(gap+.03),3,102);}
+    }
+   }
+   for(let i=1;i<11;i++) {let q=fr.others[i],d=dist(q,fr.p),gap=3.9+3.6*smooth((time-.40)/.28);if(d<gap){let dx=q[0]-fr.p[0],dy=q[1]-fr.p[1];if(d<.001){dx=1;dy=0;d=1;}q[0]=clamp(fr.p[0]+dx/d*(gap+.03),2,66);q[1]=clamp(fr.p[1]+dy/d*(gap+.03),3,102);}}
+  }
+ }
+ // Offline trajectory conditioning: smooth the entire sequence, not individual rendered frames.
+ const events=[[0,.12,-1,20],...(third?[[.28,.42,20,18]]:[]),[.57,.72,third?18:20,-1],...(assists[name]?[[.77,.89,-1,19]]:[])];
+ const get=(k,i)=>i===-1?frames[k].p:frames[k].others[i];
+ const ids=Array.from({length:22},(_,i)=>i-1);
+ function soften(radius){
+  const old=frames.map(f=>[f.p.slice(),...f.others.map(q=>q.slice())]);
+  for(let k=0;k<=N;k++)for(let i of ids){let a=[0,0],sum=0;for(let j=-radius;j<=radius;j++){let w=radius+1-Math.abs(j),q=old[clamp(k+j,0,N)][i+1];a[0]+=q[0]*w;a[1]+=q[1]*w;sum+=w;}let q=get(k,i);q[0]=a[0]/sum;q[1]=a[1]/sum;}
+ }
+ function onside(){for(let [begin,end,from,to] of events){let k=Math.round(begin*N),a=get(k,from),b=get(k,to),line=frames[k].others.slice(0,11).map(q=>q[1]).sort((a,b)=>a-b)[1],limit=Math.min(52.5,a[1],line)-.0;let shift=Math.max(0,limit+.65-b[1]);if(!shift)continue;let left=Math.round(.16*N),right=Math.round((end-begin)*N);for(let j=Math.max(0,k-left);j<=Math.min(N,k+right);j++){let w=j<=k?smooth(1-(k-j)/left):smooth(1-(j-k)/right);get(j,to)[1]=clamp(get(j,to)[1]+shift*w,3,102);}}}
+ soften(12);onside();
+ // Smoothly distribute clearance corrections over neighbouring frames, including anticipation.
+ for(let round=0;round<8;round++){
+  let delta=Array.from({length:N+1},()=>Array.from({length:11},()=>[0,0]));
+  for(let k=0;k<=N;k++){let time=k/N;for(let i=0;i<11;i++){let q=get(k,i),v=delta[k][i];
+   const repel=(c,gap)=>{let dx=q[0]+v[0]-c[0],dy=q[1]+v[1]-c[1],d=Math.hypot(dx,dy);if(d<gap){if(d<.001){dx=1;dy=0;d=1;}v[0]+=dx/d*(gap-d);v[1]+=dy/d*(gap-d);}};
+   for(let [begin,end,from,to] of events){let a=get(Math.round(begin*N),from),b=get(Math.round(end*N),to),dx=b[0]-a[0],dy=b[1]-a[1],l=dx*dx+dy*dy||1,u=clamp(((q[0]-a[0])*dx+(q[1]-a[1])*dy)/l,0,1),w=smooth((time-begin+.13)/.13)*(1-smooth((time-end)/.13));if(w>0)repel([a[0]+u*dx,a[1]+u*dy],3.65*w);let rw=Math.max(0,1-Math.abs(time-end)/.10);if(rw>0)repel(get(k,to),5.1*smooth(rw));}
+   repel(get(k,-1),4.15+2.7*smooth((time-.40)/.28));
+  }}
+  for(let k=0;k<=N;k++)for(let i=0;i<11;i++){let q=get(k,i),x=0,y=0,sum=0;for(let j=-8;j<=8;j++){let w=9-Math.abs(j),d=delta[clamp(k+j,0,N)][i];x+=d[0]*w;y+=d[1]*w;sum+=w;}q[0]=clamp(q[0]+x/sum,2,66);q[1]=clamp(q[1]+y/sum,3,102);}
+  onside();
+ }
+ // Final trajectory fit: eliminate discontinuities from all positional constraints.
+ // Smooth velocity, not just positions, with an offline two-sided filter. No runtime snapping.
+ const dt=duration/N;
+ soften(22); soften(15);
+ onside();
+ // Project every trajectory onto a bounded-speed path, forward and backward.
+ // A longer nominal scenario allows realistic travel without changing the 1.5x setting.
+ for(let iter=0;iter<12;iter++){
+  for(let i of ids){
+   let max=(i===0||i===11?4.5:8.5)*dt;
+   for(let direction of [1,-1])for(let n=1;n<=N;n++){
+    let k=direction===1?n:N-n,a=get(k-direction,i),b=get(k,i),d=dist(a,b);
+    if(d>max){let excess=(d-max)/2,dx=(b[0]-a[0])/d,dy=(b[1]-a[1])/d;a[0]+=dx*excess;a[1]+=dy*excess;b[0]-=dx*excess;b[1]-=dy*excess;}
+   }
+  }
+ }
+ // The positive-weight filter cannot increase the maximum adjacent displacement.
+ soften(9);
+ route=frames.slice(Math.round(.10*N),Math.round(.72*N)+1).map(f=>f.p);
+ return {frames,route,passes:events.map(([a,b,i,j])=>[a,b,get(Math.round(a*N),i),get(Math.round(b*N),j)]),events};
+}
+function motion(r,t){if(!cache.has(r))cache.set(r,buildMotion(r));let m=cache.get(r),k=Math.min(N-1,Math.floor(t*N)),u=t*N-k,a=m.frames[k],b=m.frames[k+1];return {p:lerp(a.p,b.p,u),others:a.others.map((q,i)=>lerp(q,b.others[i],u)),route:m.route,start:m.frames[0].p,end:m.frames[Math.round(.72*N)].p};}
+function render(){let r=runs[idx],[name,pos,f,src,start,receiver,way,third,type]=r,m=motion(r,t),p=m.p,end=m.end,shot=[35,-.6],assist=assists[name],finish=assist?motion(r,.89).others[19]:null,release=assist?motion(r,.77).p:null;start=m.start;receiver=motion(r,.12).others[20];let firstRelease=motion(r,.28).others[20],returnRelease=motion(r,.57).others[third?18:20];if(third)third=motion(r,.42).others[18];
+let out=pitch();let route=m.route;out+=`<polyline points="${route.map(p=>p.join(',')).join(' ')}" fill="none" stroke="#c5fc78" stroke-width=".60" stroke-dasharray="1.2 .65" opacity=".9"/>`;let z=route[Math.max(0,route.length-5)],angle=Math.atan2(end[1]-z[1],end[0]-z[0])*180/Math.PI;out+=`<path d="M-2 -1.1L0 0L-2 1.1" transform="translate(${end.join(' ')}) rotate(${angle})" stroke="#c5fc78" stroke-width=".4" fill="none"/>`;if(t<=.12)out+=line(start,receiver,'#ffffff','1 .7');else if(third&&t>=.28&&t<=.42)out+=line(firstRelease,third,'#ffffff','1 .7');else if(t>=.57&&t<=.72)out+=line(returnRelease,end,type==='air'?'#ffd17c':'#fff',type==='air'?'.35 .7':'1 .7');
+if(assist&&t>=.77&&t<=.89){out+=line(release,finish,assist[0]==='air'?'#ffd17c':'#fff',assist[0]==='air'?'.35 .7':'1 .7');}m.others.slice(0,11).forEach((q,i)=>out+=marker(q,'#64a9f5',i+1));
+m.others.slice(11).forEach((q,i)=>out+=marker(q,'#e84b50',[1,2,3,4,5,6,7,8,9,11][i]));
+out+=marker(p,'#e84b50',10,true);let ball=start,air=0;if(t<.12)ball=lerp(start,receiver,t/.12);else if(third&&t<.42)ball=t<.28?m.others[20]:lerp(firstRelease,third,(t-.28)/.14);else if(t<.57)ball=m.others[third?18:20];else if(t<.72){let a=(t-.57)/.15;ball=lerp(returnRelease,end,a);if(type==='air')air=Math.sin(Math.PI*a)*5}else if(assist){if(t<.77)ball=p;else if(t<.89){let a=(t-.77)/.12;ball=lerp(release,finish,a);if(assist[0]==='air')air=Math.sin(Math.PI*a)*5;}else if(t<.91)ball=m.others[19];else ball=lerp(motion(r,.91).others[19],shot,clamp((t-.91)/.05,0,1));}else if(t<.82)ball=p;else ball=lerp(motion(r,.82).p,shot,clamp((t-.82)/.14,0,1));out+=`<ellipse cx="${ball[0]}" cy="${ball[1]}" rx=".48" ry=".25" fill="#101810" opacity=".7"/><circle cx="${ball[0]}" cy="${ball[1]-air}" r="${air?1.05:.75}" fill="white" stroke="#18251d" stroke-width=".12"/>`;if(air>.01)out+=`<text x="${ball[0]+1}" y="${ball[1]-air}" font-size="1.7" fill="#ffd17c">AIR</text>`;if(t>=.96)out+='<rect x="19" y="43" width="30" height="12" rx="2" fill="#101820" opacity=".94"/><text x="34" y="50.5" text-anchor="middle" font-size="5" font-weight="900" fill="#c5fc78">GOAL!</text>'+(assist?'<text x="34" y="54" text-anchor="middle" font-size="2.1" font-weight="800" fill="white">ASSIST · THOMAS</text>':'');svg.innerHTML=out;$('seek').value=t*1000;$('phase').textContent=t<.12?'1 / Ground pass':t<.57?'2 / Move while teammate carries':t<.72?'3 / '+(type==='air'?'Aerial return pass':'Ground return pass'):t<(assist?.77:.82)?'4 / Receive':t<.96?(assist?(t<.89?'5 / '+(assist[0]==='air'?'Cross':'Play the assist'):'6 / Teammate finishes'):'5 / Shoot'):(assist?'GOAL! — Thomas creates the assist':'GOAL! — Thomas scores');}
+function visible(){return runs.map((r,i)=>i).filter(i=>role==='All'||runs[i][1]===role)}function list(){ $('list').innerHTML=visible().map(i=>`<button data-i="${i}" class="${i===idx?'active':''}" aria-pressed="${i===idx}">${runs[i][0]}<small>${runs[i][2]} · ${assists[runs[i][0]]?"Assist":"Goal"}</small></button>`).join('');document.querySelectorAll('[data-i]').forEach(b=>b.onclick=()=>{load(+b.dataset.i);if(window.matchMedia('(max-width:849px)').matches)window.scrollTo({top:0,behavior:'instant'});});}function stop(){playing=false;cancelAnimationFrame(raf);$('play').textContent='▶ Play'}function load(i){stop();idx=i;t=0;let r=runs[i];$('meta').textContent=r[1].toUpperCase()+' • VS '+r[2];$('title').textContent=r[0];$('cue').textContent=r[8]+(assists[r[0]]?' '+assists[r[0]][1]:'');$('source').innerHTML=`Inspired by <a href="${sources[r[3]][1]}" target="_blank" rel="noopener">${sources[r[3]][0]}</a>.`;list();render()}function tick(now){if(!playing)return;if(last)t=Math.min(1,t+Math.min(now-last,50)/(duration*1000)*speed);last=now;render();if(t===1)stop();else raf=requestAnimationFrame(tick)}function play(){if(playing){stop();return}if(t===1)t=0;playing=true;last=0;$('play').textContent='Ⅱ Pause';raf=requestAnimationFrame(tick)}$('play').onclick=play;$('reset').onclick=()=>{stop();t=0;render();play()};$('seek').oninput=e=>{stop();t=+e.target.value/1000;render()};$('speed').onclick=()=>{speed=speed===1.5?2:speed===2?1:speed===1?.5:1.5;$('speed').textContent=speed+'×'};function move(d){let v=visible();load(v[(v.indexOf(idx)+d+v.length)%v.length])}$('prev').onclick=()=>move(-1);$('next').onclick=()=>move(1);document.querySelectorAll('[data-role]').forEach(b=>b.onclick=()=>{role=b.dataset.role;document.querySelectorAll('[data-role]').forEach(x=>x.classList.toggle('active',x.dataset.role===role));load(visible().includes(idx)?idx:visible()[0])});load(0);
+</script></html>
